@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Nritya Bot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #f55b18 10%, #ff4e50 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      color: #fff;
+    }
+    
+    .welcome-container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      color: #333;
+    }
+
+    h1 {
+      font-size: xx-large;
+      margin-bottom: 10px;
+      color: #f82f28;
+    }
+
+    p {
+      font-size: larger;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 12px 25px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(45deg, #FF512F, #DD2476);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      width: 100%;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container">
+    <h1>Welcome to Nritya Bot </h1>
+    <p>The short descriptor of Indian classical dance.</p>
+    <div class="input-group">
+      <input type="text" id="name-input" placeholder="Enter your name" >
+      <button id="start-button">Start </button>
+    </div>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById("name-input");
+    const startButton = document.getElementById("start-button");
+
+    function startChat() {
+      const userName = nameInput.value.trim();
+      if (userName) {
+        // Redirect to the main chat page with the username as a query parameter
+        window.location.href = `/chat?name=${encodeURIComponent(userName)}`;
+      } else {
+        alert("Please enter your name to begin.");
+      }
+    }
+
+    startButton.addEventListener("click", startChat);
+    nameInput.addEventListener("keypress", (event) => {
+      if (event.key === "Enter") {
+        startChat();
+      }
+    });
+  </script>
+</body>
+</html>
